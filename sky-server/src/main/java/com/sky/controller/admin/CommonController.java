@@ -19,7 +19,7 @@ public class CommonController {
 
     /**
      * 上传图片
-     * 
+     *
      * @param file
      * @return
      */
@@ -32,9 +32,12 @@ public class CommonController {
             suffix = originalFilename.substring(originalFilename.lastIndexOf("."));
         }
         String fileName = UUID.randomUUID().toString() + suffix;
-        String imgUrl = "http://localhost/media/" + fileName;
+
+        // 返回 Spring Boot 静态资源路径
+        String imgUrl = "http://localhost:8081/upload/" + fileName;
+
         try {
-            file.transferTo(new java.io.File("D:\\Variable\\nginx-1.24.0\\media\\" + fileName));
+            file.transferTo(new java.io.File("D:\\BaiduNetdiskDownload\\waimai\\nginx-1.20.2\\media\\" + fileName));
             return Result.success(imgUrl);
         } catch (IllegalStateException | IOException e) {
             log.error("上传图片失败：{}", e);

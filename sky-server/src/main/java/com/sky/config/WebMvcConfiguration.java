@@ -49,7 +49,7 @@ public class WebMvcConfiguration extends WebMvcConfigurationSupport {
 
     /**
      * 通过knife4j生成接口文档
-     * 
+     *
      * @return
      */
     // @Bean
@@ -71,18 +71,24 @@ public class WebMvcConfiguration extends WebMvcConfigurationSupport {
 
     /**
      * 设置静态资源映射
-     * 
+     *
      * @param registry
      */
     protected void addResourceHandlers(ResourceHandlerRegistry registry) {
         log.info("开始设置静态资源映射...");
+
+        // Swagger 静态资源映射
         registry.addResourceHandler("/doc.html").addResourceLocations("classpath:/META-INF/resources/");
         registry.addResourceHandler("/webjars/**").addResourceLocations("classpath:/META-INF/resources/webjars/");
+
+        // 新增：图片上传静态资源映射
+        registry.addResourceHandler("/upload/**")
+                .addResourceLocations("file:D:/BaiduNetdiskDownload/waimai/nginx-1.20.2/media/");
     }
 
     /**
      * 添加自定义消息转换器
-     * 
+     *
      * @param converters
      */
     @Override

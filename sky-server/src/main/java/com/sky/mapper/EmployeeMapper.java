@@ -10,6 +10,8 @@ import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 
+import java.util.List;
+
 @Mapper
 public interface EmployeeMapper {
 
@@ -58,5 +60,13 @@ public interface EmployeeMapper {
      */
     @Select("select * from employee where id = #{id}")
     Employee getById(long id);
+
+    /**
+     * 查询所有员工
+     *
+     * @return
+     */
+    @Select("select * from employee")
+    List<Employee> getAll();
 
 }
