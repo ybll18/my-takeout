@@ -75,7 +75,6 @@ sky:
     user-secret-key: itcast
     user-ttl: 7200000000
     user-token-name: authentication
-  # 修正点：将 wechat 与 jwt 同级，正确缩进
   wechat:
     appid: wxc717f0191ec0afe7
     secret: 5af456b8ff0404cb93b59046e87f48f1
